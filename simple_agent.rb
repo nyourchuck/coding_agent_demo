@@ -23,6 +23,22 @@ class SimpleAgent
 
       response = @chat.ask(input)
       puts "AI:\n#{response.content}"
+      display_cost(response)
     end
   end
+
+  def display_cost(response)
+    puts "---"
+    model = RubyLLM.models.find(response.model_id)
+    if model.input_price_per_million && model.output_price_per_million
+      in_cost  = response.input_tokens  * model.input_price_per_million  / 1_000_000.0
+      out_cost = response.output_tokens * model.output_price_per_million / 1_000_000.0
+      puts "Estimated cost: $#{format('%.6f', in_cost + out_cost)}"
+    end
+
+    # Totals so far in the conversation
+    total = @chat.messages.sum { |m| (m.input_tokens || 0) + (m.output_tokens || 0) }
+    puts "Conversation total tokens: #{total}"
+  end
+
 end
