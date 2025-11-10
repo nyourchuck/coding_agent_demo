@@ -9,13 +9,15 @@ class SimpleAgent
   end
 
   def run
-    # Create a chat instance
-    chat = RubyLLM.chat
+    @chat = RubyLLM.chat
+    puts "Chat with agent, type 'exit' to exit:"
+    loop do
+      puts ">>"
+      input = gets.chomp
+      break if ['exit', 'quit', 'bye'].include?(input.downcase)
 
-    # Ask a question
-    response = chat.ask "What is your purpose?"
-
-    # Output the response
-    puts response.content
+      response = @chat.ask(input)
+      puts "AI:\n#{response.content}"
+    end
   end
 end
