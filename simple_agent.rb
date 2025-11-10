@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'ruby_llm'
+require_relative 'directory_listing_tool'
 
 class SimpleAgent
   def initialize
@@ -10,6 +11,8 @@ class SimpleAgent
 
   def run
     @chat = RubyLLM.chat
+    @chat.with_tool(DirectoryListingTool)
+
     puts "Chat with agent, type 'exit' to exit:"
     loop do
       puts ">>"
