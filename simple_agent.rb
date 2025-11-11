@@ -4,6 +4,7 @@ require 'ruby_llm'
 require_relative 'directory_listing_tool'
 require_relative 'read_file_tool'
 require_relative 'edit_file_tool'
+require_relative 'git_tool'
 
 class SimpleAgent
   def initialize
@@ -16,6 +17,7 @@ class SimpleAgent
     @chat.with_tool(DirectoryListingTool)
     @chat.with_tool(ReadFileTool)
     @chat.with_tool(EditFileTool)
+    @chat.with_tool(GitTool)
 
     puts "Chat with agent, type 'exit' to exit:"
     loop do
